@@ -1,0 +1,16 @@
+{
+  // Serves site/public as static assets from a Cloudflare Worker: the landing
+  // page at /, and the game build at /play/ (see scripts/build-game.sh).
+  // Deploy from this directory: `npm run deploy` (wrangler deploy).
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "slowroads-rae-site",
+  "compatibility_date": "2026-11-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "slowroads-rae.taoquo.com", "custom_domain": true }
+  ]
+}

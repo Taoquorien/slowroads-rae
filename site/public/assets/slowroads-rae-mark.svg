@@ -1,0 +1,21 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>slowroads-rae</title>
+  <rect x="11" y="11" width="106" height="106" rx="24" fill="#F8F1EA" stroke="#B83D2E" stroke-width="2"/>
+  <rect x="26" y="26" width="76" height="76" rx="15" stroke="#D6C2B5" stroke-width="1.5"/>
+  <!-- The symbol: a coupe in side view, single line, two wheels. -->
+  <path d="M42.5 74 H38 V65 Q38 61.5 41.5 61 L46.5 60 L53.5 51.5 Q55.5 49 58.5 49 H69.5 Q72.5 49 74.5 51.5 L81.5 60 L86.5 61 Q90 61.5 90 65 V74 H85.5" stroke="#191514" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M72.5 74 H55.5" stroke="#191514" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="49" cy="74" r="6.5" stroke="#191514" stroke-width="2.5"/>
+  <circle cx="79" cy="74" r="6.5" stroke="#191514" stroke-width="2.5"/>
+  <circle cx="64" cy="102" r="3.5" fill="#B83D2E"/>
+  <!-- The simplified symbol for 32pt and below: same canvas, same symbol, no inner
+       frame, no dot, stroke 6. A symbol is not rendered on its own; scripts/export-mark.sh
+       lifts it out and exports icon-128.png. -->
+  <symbol id="small" viewBox="0 0 128 128" fill="none">
+    <rect x="11" y="11" width="106" height="106" rx="24" fill="#F8F1EA" stroke="#B83D2E" stroke-width="2"/>
+    <path d="M40 76 H35 V64 Q35 59 40 58.5 L46 57.5 L53 48 Q55.5 45 59.5 45 H68.5 Q72.5 45 75 48 L82 57.5 L88 58.5 Q93 59 93 64 V76 H88" stroke="#191514" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M70 76 H58" stroke="#191514" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="49" cy="77" r="7.5" fill="#191514"/>
+    <circle cx="79" cy="77" r="7.5" fill="#191514"/>
+  </symbol>
+</svg>

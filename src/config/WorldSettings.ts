@@ -307,7 +307,9 @@ let lastCode: string | null = null;
  * with the vehicle. The distance is whole kilometres while driving and has two
  * decimals when the vehicle is reset. `history.replaceState(null, null,
  * location.origin + "/" + e)` writes the site root, so any query string the
- * page was opened with is dropped.
+ * page was opened with is dropped. The reconstruction writes the page's own
+ * path instead of the site root, so a build served from a subdirectory keeps
+ * loading its assets from there; at the site root the two are one address.
  */
 export function updateLocationHash(vehicleIndex: number, precise = false): void {
   const code = currentWorldCode();
@@ -323,5 +325,5 @@ export function updateLocationHash(vehicleIndex: number, precise = false): void 
   const hash = `#${code}@${distance}`;
   // `th.set(e)`: the debug panel's `hash` row reads the store.
   debugHash.set(hash);
-  window.history.replaceState(null, "", `${window.location.origin}/${hash}`);
+  window.history.replaceState(null, "", `${window.location.origin}${window.location.pathname}${hash}`);
 }

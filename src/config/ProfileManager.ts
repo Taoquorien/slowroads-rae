@@ -164,7 +164,9 @@ class ProfileManager {
   forceNewSeed(): void {
     worldSettings.set("seed", randomSeed(), true);
     worldSettings.persist();
-    window.history.replaceState(null, "", window.location.origin + "/");
+    // The page's own path, not the site root: a build served from a
+    // subdirectory has to stay in it.
+    window.history.replaceState(null, "", window.location.origin + window.location.pathname);
   }
 
   /** Recovered `getSaveFile()`: the `.roads` file the PROFILE tab exports. */

@@ -418,7 +418,13 @@ export class ConfigPanel {
     this.seedInput = document.createElement("input");
     this.seedInput.type = "text";
     this.seedInput.maxLength = 16;
-    this.seedInput.setAttribute("onkeydown", "return /[a-z]|[0-9]/i.test(event.key)");
+    // The original's `onkeydown="return /[a-z]|[0-9]/i.test(event.key)"`: a
+    // key that is neither a letter nor a digit is refused. A listener does
+    // what that inline handler does, and a strict Content-Security-Policy
+    // allows it.
+    this.seedInput.addEventListener("keydown", (event) => {
+      if (!/[a-z]|[0-9]/i.test(event.key)) event.preventDefault();
+    });
     this.seedInput.className = "wld-option-tile wld-option-seed";
     this.seedInput.addEventListener("input", () => this.setSeed(this.seedInput.value));
     this.seedInput.addEventListener("focus", () => this.host.lockKeys());

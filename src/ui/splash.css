@@ -91,7 +91,7 @@ hr {
   right: 0;
   bottom: 0;
   z-index: -2;
-  background-image: url(../../../img/steam_00.webp);
+  background-image: url("/img/steam_00.webp");
   background-size: cover;
   background-repeat: no-repeat;
   background-position-y: 100%;

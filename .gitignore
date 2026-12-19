@@ -2,6 +2,9 @@
 node_modules/
 dist/
 
+# The game build the site serves at /play/ (site/scripts/build-game.sh)
+/site/public/play/
+
 # Output of the drivers in scripts/
 /validation/
 

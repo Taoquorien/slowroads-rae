@@ -94,6 +94,7 @@ touch buttons are also supported.
 | `privacy/` | the privacy page |
 | `scripts/` | analysis and comparison drivers — [scripts/README.md](scripts/README.md) |
 | `docs/` | documentation — [docs/README.md](docs/README.md) |
+| `site/` | the landing page and the deployment — [site/README.md](site/README.md) |
 
 ## Scope
 

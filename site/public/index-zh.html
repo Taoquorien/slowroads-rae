@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>slowroads-rae — 一条没有尽头的路，在浏览器里开</title>
+<meta name="description" content="slowroads-rae 是 slowroads.io v2.4.0 的独立复原，用 TypeScript 和 Three.js 写成：丘陵、异星、圣诞三个场景，四种车辆，以及原版的道路、地形、天气、音频和界面。打开浏览器就能开，不用安装。">
+<meta name="theme-color" content="#F6F0EA">
+<link rel="icon" href="assets/slowroads-rae-mark.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-256.png" sizes="256x256" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="canonical" href="https://slowroads-rae.taoquo.com/index-zh">
+<link rel="alternate" hreflang="en" href="https://slowroads-rae.taoquo.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://slowroads-rae.taoquo.com/index-zh">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="slowroads-rae">
+<meta property="og:title" content="slowroads-rae — 一条没有尽头的路，在浏览器里开">
+<meta property="og:description" content="slowroads.io v2.4.0 的独立复原：三个场景，四种车辆，没有什么要赶。">
+<meta property="og:url" content="https://slowroads-rae.taoquo.com/index-zh">
+<meta property="og:image" content="https://slowroads-rae.taoquo.com/assets/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="纸面上的 slowroads-rae 标记与字标，以及这句话：一条没有尽头的路，没有什么要赶。">
+<meta property="og:locale" content="zh_Hans">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<div class="topbar">
+  <a class="brandline" href="https://taoquo.com/">taoquo.com</a>
+  <nav class="lang-switch" aria-label="别处">
+    <a class="repo" href="https://github.com/Taoquorien/slowroads-rae" aria-label="GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <a href="index.html" hreflang="en" lang="en">EN</a>
+    <a href="index-zh.html" class="active" aria-current="page" lang="zh-Hans">中</a>
+  </nav>
+</div>
+
+<main class="page" id="main">
+  <header class="hero">
+    <img class="hero-mark" src="assets/slowroads-rae-mark.svg?v=1" alt="" width="72" height="72">
+    <p class="eyebrow">网页游戏 · 2026</p>
+    <h1 class="wordmark">slowroads-rae</h1>
+    <p class="tagline">一条没有尽头的路，没有什么要赶。</p>
+    <p class="lede">slowroads.io v2.4.0 的独立复原，用 TypeScript 和 Three.js 写成：丘陵、异星、圣诞三个场景，四种车辆，以及原版的道路、地形、天气、音频和界面。打开浏览器就能开，不用安装。</p>
+    <p class="hero-actions"><a class="action primary" href="play/">开始试玩 →</a></p>
+    <p class="status">v2.4.0 复原 · 264 个单元测试 · CC BY-NC-ND 4.0</p>
+  </header>
+
+  <section class="block" id="play">
+    <p class="eyebrow"><span class="n">01</span>试玩</p>
+    <h2 class="block-title">点 BEGIN，开始开车</h2>
+    <p class="block-text">打开游戏会先看到启动页，点 BEGIN 就开始。路是边开边生成的，所以没有尽头。在地址里加上分享码，可以固定场景、路的样式、种子和起点里程，写法是 <code>#&lt;场景&gt;&lt;样式&gt;-&lt;种子&gt;@&lt;公里&gt;</code>：<a href="play/#A2-a@0"><code>#A2-a@0</code></a> 是丘陵、第 2 种路、种子 a、从起点开始。</p>
+    <figure class="fig">
+      <div class="fig-frame">
+        <img src="assets/slowroads-rae-hills.webp?v=1" alt="丘陵场景：一辆白色轿跑停在石墙和树之间的双车道公路上，画面里有首次进入时的按键提示，以及速度和里程读数。" width="1280" height="720">
+      </div>
+      <figcaption class="fig-cap">图 1 — 丘陵场景的起点，画面里是首次进入时的按键提示。</figcaption>
+    </figure>
+  </section>
+
+  <section class="block" id="controls">
+    <p class="eyebrow"><span class="n">02</span>操作</p>
+    <h2 class="block-title">键盘、鼠标、手柄和触屏</h2>
+    <dl class="dims">
+      <div class="dim">
+        <dt>油门与倒车</dt>
+        <dd class="dim-values"><code>W</code><span class="sep">/</span><code>S</code></dd>
+        <dd class="dim-what">前进和倒退</dd>
+      </div>
+      <div class="dim">
+        <dt>转向</dt>
+        <dd class="dim-values"><code>A</code><span class="sep">/</span><code>D</code></dd>
+        <dd class="dim-what">向左和向右</dd>
+      </div>
+      <div class="dim">
+        <dt>加速</dt>
+        <dd class="dim-values"><code>Shift</code></dd>
+        <dd class="dim-what">按住获得更高速度</dd>
+      </div>
+      <div class="dim">
+        <dt>手刹</dt>
+        <dd class="dim-values"><code>Space</code></dd>
+        <dd class="dim-what">把车刹停</dd>
+      </div>
+      <div class="dim">
+        <dt>自动驾驶</dt>
+        <dd class="dim-values"><code>F</code><span class="sep">/</span><code>G</code></dd>
+        <dd class="dim-what">让车自己开；切换模式</dd>
+      </div>
+      <div class="dim">
+        <dt>视角</dt>
+        <dd class="dim-values"><code>C</code></dd>
+        <dd class="dim-what">切换镜头模式</dd>
+      </div>
+      <div class="dim">
+        <dt>复位</dt>
+        <dd class="dim-values"><code>R</code></dd>
+        <dd class="dim-what">把车放回路上</dd>
+      </div>
+      <div class="dim">
+        <dt>设置</dt>
+        <dd class="dim-values"><code>Esc</code></dd>
+        <dd class="dim-what">打开和关闭设置菜单</dd>
+      </div>
+    </dl>
+    <p class="note">也支持标准手柄和屏幕上的触控按钮。完整的按键表在 <a href="https://github.com/Taoquorien/slowroads-rae#controls">README</a> 里。</p>
+  </section>
+
+  <section class="block" id="scenes">
+    <p class="eyebrow"><span class="n">03</span>场景</p>
+    <h2 class="block-title">三个场景，四种车</h2>
+    <ol class="cards">
+      <li class="card">
+        <span class="card-n">01</span>
+        <h3>Hills</h3>
+        <p class="card-meta">场景 A · 丘陵</p>
+        <p class="card-text">起伏的地形、田野和石墙、树和草，季节、时间和天气都可以选。</p>
+      </li>
+      <li class="card">
+        <span class="card-n">02</span>
+        <h3>Off-World</h3>
+        <p class="card-meta">场景 O · 异星</p>
+        <p class="card-text">火星、月球和金星，各有白天和夜晚：陨石坑、碎石和扬尘，路边是护墙。</p>
+      </li>
+      <li class="card">
+        <span class="card-n">03</span>
+        <h3>Driftmas</h3>
+        <p class="card-meta">场景 D · 圣诞</p>
+        <p class="card-text">路上有雪，冬天的树，还有 DriftCoupe。用种子 <code>unlockdriftmas</code> 解锁之前不显示。</p>
+      </li>
+    </ol>
+    <p class="block-text">四种车是 Coupe、Coach、Bike 和 DriftCoupe。</p>
+  </section>
+
+  <section class="block" id="about">
+    <p class="eyebrow"><span class="n">04</span>关于</p>
+    <h2 class="block-title">这是复原，不是原版</h2>
+    <p class="block-text">slowroads-rae 是对 slowroads.io v2.4.0 可观察行为的独立复原，用严格模式的 TypeScript 写在 Three.js 上。它与原版游戏没有关联，未获原版认可，也不能替代原版；仓库里没有原版的源代码。游戏素材——模型、贴图、音频、字体和图片——是原作者的作品。</p>
+    <p class="block-text">原版游戏和这份复原都按 CC BY-NC-ND 4.0 发布。</p>
+    <p class="links"><a href="https://slowroads.io/">slowroads.io ↗</a><span class="sep">·</span><a href="https://github.com/Taoquorien/slowroads-rae">在 GitHub 上看源码 ↗</a><span class="sep">·</span><a href="https://github.com/Taoquorien/slowroads-rae/blob/main/LICENSE">CC BY-NC-ND 4.0 ↗</a></p>
+  </section>
+
+  <footer class="colophon">
+    <span class="colophon-links">
+      <a href="https://github.com/Taoquorien/slowroads-rae">GitHub</a>
+      <a href="https://github.com/Taoquorien/slowroads-rae#readme">README</a>
+      <a href="https://github.com/Taoquorien/slowroads-rae/blob/main/LICENSE">CC BY-NC-ND 4.0</a>
+    </span>
+    <span>slowroads-rae · 2026</span>
+  </footer>
+  <p class="disclaimer">slowroads-rae 是独立复原，与 slowroads.io 没有关联，也未获其认可。游戏素材是原作者的作品，按 CC BY-NC-ND 4.0 授权。</p>
+</main>
+</body>
+</html>
