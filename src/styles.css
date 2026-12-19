@@ -1,0 +1,1167 @@
+:root {
+  color-scheme: light only;
+
+  /* The reconstruction's own HUD palette (not in the original). */
+  --ink: #f2f0e8;
+  --muted: rgba(242, 240, 232, 0.62);
+  --accent: #e8a45c;
+
+  /* Recovered palette (the original root page's inline style). */
+  --sr-white: #F4F2ED;
+  --sr-white-0: #F4F2ED00;
+  --sr-white-10: #F4F2ED20;
+  --sr-white-25: #F4F2ED40;
+  --sr-white-50: #F4F2ED80;
+  --sr-white-75: #F4F2EDC0;
+  --sr-white-90: #F4F2EDE0;
+  --sr-primary: #343c3e;
+  --sr-primary-0: #343c3e00;
+  --sr-primary-25: #343c3e40;
+  --sr-primary-50: #343c3e80;
+  --sr-primary-75: #343c3eC0;
+  --sr-primary-90: #343c3eEE;
+  --sr-secondary: #D2D1CD;
+  --sr-secondary-0: #D2D1CD00;
+  --sr-secondary-25: #D2D1CD40;
+  --sr-secondary-50: #D2D1CD80;
+  --sr-secondary-75: #D2D1CDC0;
+  --sr-secondary-90: #D2D1CDEE;
+  --sr-tertiary: #7e7c76;
+  --sr-tertiary-0: #7e7c7600;
+  --sr-tertiary-25: #7e7c7640;
+  --sr-tertiary-50: #7e7c7680;
+  --sr-tertiary-75: #7e7c76C0;
+  --sr-tertiary-90: #7e7c76EE;
+  --sr-warn: #ff992b;
+  --sr-dark: #444444;
+  --sr-darker: #333;
+  --sr-black: #23262c;
+  --sr-bg: #F4F2ED;
+  --sr-lowlight: #343c3e80;
+}
+
+/*
+ * The page-level rules below are the original root page's inline style. Its
+ * root font size is 16px, stepping down on smaller screens, so that 1rem is
+ * 14px in the 1280x720 reference frames.
+ */
+html {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  font-size: 16px;
+}
+
+@media screen and (orientation: landscape) and (max-width: 1361px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media screen and (orientation: landscape) and (max-width: 1180px) {
+  html {
+    font-size: 12px;
+  }
+}
+
+@media screen and (orientation: portrait) {
+  html {
+    font-size: 12px;
+  }
+}
+
+@font-face {
+  font-family: Sono;
+  src: url("/fonts/Sono.ttf");
+  font-variant: slashed-zero;
+}
+
+@font-face {
+  font-family: Space;
+  src: url("/fonts/Space.ttf");
+  font-variant: slashed-zero;
+}
+
+/* The original's reset has no `box-sizing`: every box on the page is a
+ * content box, so a width is the width of the content. */
+* {
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth !important;
+  font-variant: slashed-zero;
+}
+
+/* The original sets no page background: the game is covered by `#main`, and
+ * the privacy page's photograph sits at `z-index: -2`, where a background on
+ * the body would paint over it. */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: Space, Helvetica, sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  user-drag: none;
+}
+
+::-webkit-scrollbar {
+  width: 0.6rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sr-primary-25);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sr-primary-50);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sr-primary);
+}
+
+/* The original's `#main`: the game and its UI form one stacking context. */
+#main {
+  width: 100vw;
+  height: 100dvh;
+  position: absolute;
+  outline: none;
+  z-index: 0;
+  background: var(--sr-dark);
+  user-select: none;
+}
+
+/* Recovered `canvas` rule (`assets/3.988f5726.css:3356-3373`): the UI layer
+ * covers the canvas, which ignores the pointer and sits behind the stack. */
+.game-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 50dvh;
+  flex: 1 1 0;
+  z-index: -100;
+  outline: none;
+  pointer-events: none;
+  transition:
+    top 0.3s,
+    left 0.3s,
+    filter 0.1s;
+}
+@supports (-moz-appearance: none) {
+  .game-canvas.canvas-paused {
+    filter: blur(2rem);
+  }
+}
+
+/* Recovered `#ui-fixed` / `#ui-dynamic` rules (`assets/3.988f5726.css:3376-3402`):
+ * `#ui-dynamic` is the touch-capable form of `#ui-fixed` and the whole UI layer
+ * is rotated in portrait (`nodes/3.da2ad8c8.js:20240`). */
+#ui-fixed {
+  position: relative;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+}
+@media (orientation: portrait) {
+  #ui-dynamic {
+    position: relative;
+    z-index: 100;
+    transform: rotate(90deg);
+    top: calc(50svh - 50vw);
+    left: calc(50vw - 50svh);
+    width: 100svh;
+    height: 100vw;
+  }
+}
+@media (orientation: landscape) {
+  #ui-dynamic {
+    position: relative;
+    z-index: 100;
+    width: 100vw;
+    height: 100svh;
+  }
+}
+
+/* Recovered debug panel (`assets/3.988f5726.css`, `svelte-1yramsp`): the box at
+ * the top left of the UI layer and its rows. The section titles are printed in
+ * capitals. */
+.debug-cont {
+  position: absolute;
+  z-index: 9999;
+  background: var(--sr-primary-75);
+  padding: 16px;
+  left: 0;
+  top: 0;
+  color: var(--sr-white);
+  font-size: 0.8rem;
+  font-family: Sono;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 250px;
+}
+
+.debug-section {
+  width: 100%;
+  margin-top: 1rem;
+  line-height: 0.6rem;
+  text-transform: uppercase;
+}
+
+.debug-section:first-child {
+  margin-top: 0;
+}
+
+.debug-row {
+  display: flex;
+  gap: 2rem;
+  white-space: nowrap;
+}
+
+.debug-label {
+  flex-basis: 50%;
+  font-weight: 100;
+  padding-left: 1rem;
+}
+
+.debug-val {
+  flex-basis: 50%;
+  text-align: right;
+}
+
+/* The in-game UI block (`wv`, nodes/3.da2ad8c8.js:19095-19238) inside the UI
+ * layer. The reconstruction groups its children in this block; the original's
+ * `#ui-dynamic` layer itself takes the pointer and is the input manager's
+ * `uiDom`. */
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+  font-family: Sono, Helvetica, sans-serif;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 78px;
+  transform: translate(-50%, 8px);
+  padding: 10px 18px;
+  border: 1px solid rgba(242, 240, 232, 0.18);
+  border-radius: 999px;
+  background: rgba(10, 14, 18, 0.55);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.hint.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Recovered load bar (`yv` / `Wo`, `assets/3.988f5726.css:3551-3599`). It sits
+ * above the game until the load progress reaches 1. Like the original it has
+ * no z-index of its own: the HUD is not shown while it is, and the settings
+ * bar (10000) and shell (10001) stay above it, so a load that starts with the
+ * menu open does not hide the menu. */
+.load-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--sr-white-50);
+  text-align: center;
+  -webkit-backdrop-filter: blur(4rem);
+  backdrop-filter: blur(4rem);
+  color: var(--sr-primary);
+  font-family: Sono;
+  font-weight: 400;
+  transition: opacity 0.3s linear 0.1s;
+}
+
+.load-bar-init {
+  background: var(--sr-white) !important;
+}
+
+.load-bar-main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 10rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+.load-bar-bar {
+  background: var(--sr-primary-25);
+  height: 1px;
+  width: 100%;
+}
+
+.load-bar-bar-fill {
+  background: var(--sr-primary);
+  height: 100%;
+  width: 0%;
+}
+
+.load-bar-prog {
+  color: var(--sr-primary);
+  font-family: Sono;
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.load-bar-stage {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: var(--sr-primary-50);
+}
+
+
+/* Recovered touch controls (`assets/3.988f5726.css:804-947`). The UI layer
+ * takes the pointer; the reconstruction's `.hud` block does not, so the
+ * elements that take touches accept the pointer here. */
+.touch-visible {
+  opacity: 1;
+  transition: opacity 1s;
+}
+
+.touch-hidden {
+  opacity: 0;
+}
+
+.accel-slider {
+  position: absolute;
+  height: min(60%, 20rem);
+  width: 4rem;
+  margin: 0rem 2rem;
+  left: 0;
+  bottom: 6rem;
+  pointer-events: auto;
+}
+
+.steer {
+  z-index: 1000;
+  position: absolute;
+  height: 75%;
+  width: 50%;
+  right: 3rem;
+  bottom: 5rem;
+  pointer-events: auto;
+}
+
+.steer-bar {
+  pointer-events: none;
+  touch-action: none;
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+  border-left: 2px solid var(--sr-white-25);
+  border-top: 2px solid var(--sr-white-25);
+  right: 0;
+  bottom: 0;
+  border-top-left-radius: 100%;
+}
+
+.steer-bar-zero {
+  pointer-events: none;
+  touch-action: none;
+  width: 1.5rem;
+  height: 0.2rem;
+  background: var(--sr-white-25);
+  transform: rotate(45deg) translate(-50%, -50%);
+  position: absolute;
+  right: 7.32rem;
+  bottom: calc(12rem * 0.65);
+}
+
+.accel-slider-track {
+  position: absolute;
+  left: 2rem;
+  transform: translate(-50%);
+  width: 2px;
+  height: 100%;
+  background: var(--sr-white-25);
+  pointer-events: none;
+}
+
+.accel-slider-zero {
+  position: absolute;
+  height: 2px;
+  width: 1.5rem;
+  background: var(--sr-white-25);
+  left: 50%;
+  transform: translate(-50%);
+  pointer-events: none;
+}
+
+.slider-thumb {
+  position: absolute;
+  left: 2rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 2rem;
+  border: 2px solid var(--sr-white);
+  transform: translate(-50%, -50%);
+  top: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 1rem var(--sr-primary-50);
+}
+
+.steer-thumb-container {
+  position: absolute;
+  right: 0;
+  height: 200%;
+  bottom: -100%;
+  transform: rotate(-45deg);
+  transition: transform 0.1s;
+  background: #ff02;
+}
+
+.steer-thumb {
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 2rem;
+  border: 2px solid var(--sr-white);
+  transform: translate(-50%, -50%);
+  transition: top 0.2s;
+  pointer-events: none;
+  box-shadow: 0 0 1rem var(--sr-primary-50);
+}
+
+.slider-dragging {
+  transition: none;
+}
+
+.touch-btn {
+  position: absolute;
+  border: 0.2rem solid var(--sr-white-50);
+  width: 4rem;
+  height: 4rem;
+  border-radius: 5rem;
+  z-index: 1001;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  text-align: center;
+  color: var(--sr-white);
+  font-family: Sono;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 0;
+  text-shadow: 0 0 0.5rem var(--sr-primary-50);
+  box-shadow: 0 0 1rem var(--sr-primary-50);
+  background: var(--sr-primary-25);
+  pointer-events: auto;
+}
+
+.touch-reset {
+  right: 6rem;
+  bottom: 5rem;
+}
+
+.touch-cam {
+  width: 2.5rem;
+  height: 2.5rem;
+  right: 3rem;
+  bottom: 10rem;
+}
+
+.touch-brake {
+  left: 9rem;
+  bottom: 6rem;
+  width: 6rem;
+  height: 6rem;
+}
+
+.touch-boost {
+  left: 8rem;
+  bottom: 13.5rem;
+  width: 4rem;
+  height: 4rem;
+  font-size: 0.8rem;
+}
+
+
+/* ---------------------------------------------------------------------------
+ * Upcoming road map (recovered `#upcoming-container`).
+ * ------------------------------------------------------------------------- */
+#upcoming-container {
+  position: absolute;
+  left: 50%;
+  height: 20rem;
+  transform: translate(-50%) perspective(12rem) rotateX(45deg);
+  transition: opacity 0.2s;
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.upcoming-bottom {
+  bottom: -3rem;
+}
+
+.upcoming-top {
+  top: -4.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+ * Prompts (recovered `.prompt-*`). The 500 ms fade is the original's
+ * transition on the prompt block.
+ * ------------------------------------------------------------------------- */
+.prompt-main {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%);
+  z-index: 1000;
+  font-family: Sono, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+.prompt-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.5s linear;
+}
+
+.prompt-content.prompt-visible {
+  opacity: 1;
+}
+
+.prompt-intro {
+  display: flex;
+  gap: 6rem;
+}
+
+.prompt-intro-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.prompt-intro-key-group {
+  display: flex;
+  gap: 1rem;
+}
+
+.prompt-indicator {
+  /* 3rem of content plus 2rem of padding plus the 4px border (74px at
+   * 1rem = 14px). */
+  min-width: 3rem;
+  max-width: 3rem;
+  height: 3rem;
+  padding: 1rem;
+  border: 2px solid #fff;
+  color: var(--sr-white);
+  background: var(--sr-white-50);
+  box-shadow:
+    0 0 1rem var(--sr-white-50),
+    0 0 2rem var(--sr-white-50),
+    0 0 3rem var(--sr-white-50);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  border-radius: 0.5rem;
+}
+
+.prompt-key {
+  border-radius: 0.5rem;
+}
+
+.prompt-icon {
+  border-radius: 3rem;
+}
+
+.prompt-icon-img {
+  width: 100%;
+}
+
+.prompt-label {
+  font-family: Space;
+  letter-spacing: 0.05rem;
+  font-size: 1.25rem;
+  text-align: center;
+  padding: 1rem;
+  color: var(--sr-white);
+  font-weight: 100;
+  text-shadow:
+    0 0 0.1rem var(--sr-white),
+    0 0 0.4rem var(--sr-white),
+    0 0 1rem var(--sr-white);
+}
+
+/* ---------------------------------------------------------------------------
+ * Dash (recovered `.stat`, `.speed`, `.distance`, `#dash-autodrive`,
+ * `#ui-settings-bar`).
+ * ------------------------------------------------------------------------- */
+.menu-underlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8rem;
+  background: linear-gradient(0deg, var(--sr-primary-75), var(--sr-primary-0));
+  pointer-events: none;
+}
+
+.stat {
+  font-family: Sono, monospace;
+  font-variant: slashed-zero;
+  z-index: 1000;
+  text-align: left;
+  color: var(--sr-white);
+  text-shadow:
+    0 0 0.1rem var(--sr-white),
+    0 0 0.4rem var(--sr-white),
+    0 0 0.5rem var(--sr-white),
+    0 0 1rem var(--sr-white);
+}
+
+.stat-bottom {
+  bottom: 6rem;
+}
+
+.stat-top {
+  top: 1.5rem;
+}
+
+.stat-value {
+  font-weight: 200;
+  font-size: 2rem;
+}
+
+/* Recovered `.dash-icons`, `.dash-icon`, `.stat-icon` (3.988f5726.css:3600-3625).
+ * The original fades each icon in and out with Svelte transitions; the boost
+ * icon takes 100 ms in / 400 ms out and the brake icon 200 ms both ways. */
+.dash-icons {
+  position: absolute;
+  bottom: 10rem;
+  background: #f0f2;
+  right: 30%;
+}
+
+.dash-icons-bottom {
+  bottom: 5.5rem;
+}
+
+.dash-icons-top {
+  top: 2rem;
+}
+
+.dash-icon {
+  position: absolute;
+  width: 1.9rem;
+  filter: drop-shadow(0px 0px 0.2rem var(--sr-white));
+}
+
+.stat-icon {
+  position: absolute;
+  right: 7.5rem;
+  font-size: 1.75rem !important;
+  bottom: 1.6rem;
+  width: 1.9rem;
+  filter: drop-shadow(0px 0px 0.2rem var(--sr-white));
+}
+
+.dash-icon,
+.stat-icon {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dash-icon.shown {
+  animation: dash-icon-in 0.2s forwards;
+}
+
+.dash-icon:not(.shown) {
+  animation: dash-icon-out 0.2s forwards;
+}
+
+.stat-icon.shown {
+  animation: dash-icon-in 0.1s forwards;
+}
+
+.stat-icon:not(.shown) {
+  animation: dash-icon-out 0.4s forwards;
+}
+
+@keyframes dash-icon-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dash-icon-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.stat-unit {
+  font-size: 0.8rem;
+  opacity: 0.5;
+  font-weight: 200;
+  font-family: Sono;
+}
+
+.stat-underlay {
+  position: absolute;
+  left: -100%;
+  right: -100%;
+  bottom: 0;
+  top: 75%;
+  background: radial-gradient(farthest-side at bottom, #141c1e99 20%, #141c1e00 100%);
+  z-index: -1;
+}
+
+/* Recovered `.underlay-top` (3.988f5726.css:3453): the touch / top HUD puts
+ * the shade along the top edge. */
+.underlay-top {
+  top: 0;
+  bottom: 70%;
+  background: radial-gradient(farthest-side at bottom, #343c3e00 30%, #343c3ebb 120%);
+}
+
+.speed {
+  position: absolute;
+  right: 15%;
+  text-align: right;
+  transform: rotateY(20deg) rotate(3deg);
+  transition: transform 0.5s;
+  padding-right: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Recovered `.speed-touch` (3.988f5726.css:3471). */
+.speed-touch {
+  pointer-events: none;
+  right: 20% !important;
+}
+
+/* Recovered speed-control widget (3.988f5726.css:3475-3540). It sits inside
+ * the speed stat, so it shares the stat's 3D tilt. `pointer-events` is the
+ * reconstruction's addition: its HUD root ignores the pointer, the original's
+ * does not. */
+.sc-main {
+  z-index: 10000;
+  padding: 1rem;
+  position: absolute;
+  top: -0.55rem;
+  width: 100%;
+  left: calc(100% - 1rem);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 100;
+  pointer-events: auto;
+}
+
+/* The original does not render the speed-control widget on touch devices
+ * (`V = s[29] == !1 && jo(s)`, nodes/3.da2ad8c8.js:19568). */
+.sc-main[hidden] {
+  display: none;
+}
+
+.sc-icon {
+  width: 1.6rem;
+  opacity: 0.2;
+}
+
+.sc-icon:hover {
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+.sc-icon-active {
+  opacity: 1;
+}
+
+.sc-val {
+  position: relative;
+  font-size: 1.5rem;
+  opacity: 0.75;
+  width: 3rem;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.sc-label {
+  flex-shrink: 0;
+  position: relative;
+  font-weight: 200;
+  line-height: 1.5rem;
+  opacity: 0.75;
+  width: 4rem;
+  text-align: center;
+}
+
+.sc-hidden {
+  display: none;
+}
+
+.sc-arrow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  font-size: 1.2rem;
+  text-align: center;
+  padding: 0.5rem;
+  opacity: 0.25;
+  text-shadow: none;
+}
+
+.sc-arrow:hover {
+  cursor: pointer;
+  opacity: 1;
+  text-shadow: inherit;
+}
+
+.sc-arrow-up {
+  bottom: 75%;
+}
+
+.sc-arrow-down {
+  top: 75%;
+}
+
+.distance {
+  position: absolute;
+  left: 15%;
+  transform: rotateY(-20deg) rotate(-3deg);
+  transition: transform 0.5s;
+  padding-left: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Recovered `.distance-touch` (3.988f5726.css:3548). */
+.distance-touch {
+  left: 20% !important;
+}
+
+#dash-autodrive {
+  z-index: 1000;
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%);
+  bottom: 0.2rem;
+  color: var(--sr-white);
+  font-family: Sono, sans-serif;
+  font-weight: 200;
+  opacity: 0.4;
+  transition: all 0.25s;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-user-select: none;
+  user-select: none;
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  height: 0;
+  line-height: 0rem;
+  padding: 2rem;
+}
+
+#dash-autodrive:hover {
+  opacity: 1 !important;
+}
+
+/* Recovered `.dash-autodrive-mode-arrow` (3.988f5726.css:3247-3257). */
+.dash-autodrive-mode-arrow:hover {
+  background: #fff2;
+}
+
+.dash-autodrive-mode-arrow {
+  width: 2rem;
+  border-radius: 1rem;
+  text-align: center;
+  position: absolute;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.dash-autodrive-active {
+  opacity: 1 !important;
+  height: 2rem !important;
+  line-height: 2rem !important;
+  gap: 1rem !important;
+  bottom: -0.6rem !important;
+  text-shadow:
+    0px 0px 0.25rem var(--sr-white),
+    0px 0px 0.5rem var(--sr-white),
+    0px 0px 1rem var(--sr-white);
+}
+
+.dash-autodrive-text {
+  letter-spacing: 0.1rem;
+}
+
+.dash-autodrive-bracket {
+  width: 0.5rem;
+  border: 1px solid var(--sr-white-50);
+  opacity: 0;
+  transition: all 0.25s;
+}
+
+.dash-autodrive-bracket-active {
+  opacity: 1;
+}
+
+
+/* Recovered mouse-steer indicator (`assets/3.988f5726.css:3110-3158`). */
+.ui-mouse-reset:hover {
+  cursor: pointer;
+  color: #fff;
+}
+.ui-mouse-reset {
+  color: #fff8;
+  font-size: 0.9rem;
+  padding: 2rem;
+  position: absolute;
+  left: 50%;
+  bottom: 11rem;
+  transform: translate(-50%);
+  z-index: 1000;
+}
+.ui-mouse-reset-interior {
+  bottom: 3rem;
+}
+.ui-mouse {
+  position: absolute;
+  height: 2px;
+  background: #fff8;
+  left: 50%;
+  transform: translate(-50%);
+  bottom: 16rem;
+}
+.ui-mouse-center {
+  position: absolute;
+  height: 2rem;
+  width: 2px;
+  left: calc(50% - 1px);
+  bottom: -1rem;
+  background: #fff3;
+}
+.ui-mouse-marker {
+  position: absolute;
+  height: 1rem;
+  width: 4px;
+  background: #fff;
+  bottom: -0.5rem;
+  transform: translate(-50%);
+}
+.ui-mouse-marker-container {
+  position: absolute;
+  width: 100%;
+  left: 0;
+  transform: translate(50%);
+  transition: transform 0.1s;
+}
+
+/* Recovered: the in-game HUD does not exist while the UI is hidden, the game
+   is paused or the settings are open (nodes/3.da2ad8c8.js:20195-20197). */
+.hud.ui-hidden {
+  display: none;
+}
+
+/* Recovered `.paused` overlay (assets/3.988f5726.css:3644-3663); the 100 ms
+   fade is the Svelte transition on the block (nodes/3.da2ad8c8.js:18805). */
+.paused {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sr-white-25);
+  -webkit-backdrop-filter: blur(4rem);
+  backdrop-filter: blur(4rem);
+  color: var(--sr-white);
+  font-family: Sono;
+  font-weight: 400;
+  font-size: 1.4rem;
+  letter-spacing: 0.5rem;
+  z-index: 10000;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.1s,
+    visibility 0s 0.1s,
+    backdrop-filter 1s,
+    background 1s;
+}
+
+.paused.shown {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.1s,
+    backdrop-filter 1s,
+    background 1s;
+}
+
+/* Recovered error screen (`pv`, assets/3.988f5726.css:3667-3768). */
+.error {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+  padding-top: 4rem;
+  -webkit-backdrop-filter: blur(4rem);
+  backdrop-filter: blur(4rem);
+  background-color: var(--sr-primary-75);
+  color: var(--sr-white);
+  font-family: Sono;
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 0.2rem;
+  z-index: 10000000;
+  overflow-y: auto;
+  pointer-events: all;
+}
+.error-title {
+  font-size: 2rem;
+}
+.error-touch {
+  padding-top: 4rem;
+  gap: 0;
+  font-size: 1rem;
+}
+.error-display {
+  margin: 1rem;
+  padding: 1rem;
+  max-width: 75%;
+  background: var(--sr-white-25);
+  color: var(--sr-secondary);
+}
+.error-watdo {
+  font-family: Space;
+  letter-spacing: 0.05rem;
+  font-weight: 400;
+  font-size: 1rem;
+}
+.error-reload {
+  font-style: normal;
+  justify-self: center;
+  font-weight: 400;
+  margin: 2rem;
+  padding: 1rem 4rem;
+  border-radius: 2rem;
+}
+.error-type {
+  font-size: 1rem;
+  -webkit-user-select: text;
+  user-select: text;
+  padding-bottom: 1rem;
+}
+.error-msg {
+  font-size: 0.8rem;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.error-log {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 2rem;
+}
+#error-log-content {
+  font-size: 0.7rem;
+  text-align: left;
+  width: 75%;
+  background: var(--sr-white-25);
+  color: var(--sr-white);
+  padding: 0.5rem;
+  max-height: 10rem;
+  min-height: 0;
+  margin-bottom: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.error-log-copy:hover {
+  border: 1px solid var(--sr-white-50);
+  background: var(--sr-primary);
+  color: var(--sr-white);
+}
+.error-log-copy {
+  border: 1px solid var(--sr-white-50);
+  padding: 0.5rem;
+  width: 20rem;
+  cursor: pointer;
+  font-size: 1rem;
+  margin: 1rem;
+  border-radius: 2rem;
+}
+
+/* Recovered embed notice and link (`bv`, assets/3.988f5726.css:3769-3790). */
+.ui-mb {
+  position: absolute;
+  left: 50%;
+  color: var(--sr-white);
+  text-shadow:
+    #000 0px 0px 1rem,
+    #000 0px 0px 0.5rem;
+  font-family: Sono;
+  transform: translate(-50%);
+  top: 2rem;
+  line-height: 2rem;
+  text-align: center;
+  font-size: 1rem;
+}
+.ui-mb-a {
+  color: #fff !important;
+  font-weight: 500;
+}
+.ui-link {
+  color: #fff;
+  font-weight: 1000;
+}

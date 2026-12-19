@@ -1,0 +1,59 @@
+/*
+ * Privacy page styles recovered from the original page stylesheet
+ * (`assets/10.f1289422.css`, scope hash 1bejkdu); the scope qualifiers are
+ * removed. The background image is the original's site-root path.
+ */
+
+h3 {
+  line-height: 2rem;
+}
+p {
+  font-size: 0.9rem;
+}
+strong {
+  user-select: all;
+}
+.pp-link {
+  color: #4f8598;
+}
+.pp-link:hover {
+  color: #519cb7;
+}
+.pp-nav {
+  background: var(--sr-white-75);
+  padding: 1rem 2rem;
+  border-radius: 2rem;
+  color: var(--sr-primary);
+  margin-bottom: 2rem;
+}
+.pp-nav:hover {
+  box-shadow: 0 2px 5px #0002;
+}
+.pp-main {
+  position: absolute;
+  inset: 0;
+  background: var(--sr-primary-50);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--sr-primary);
+  overflow: auto;
+  backdrop-filter: blur(0.5rem);
+}
+.pp-main-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/img/autumn_02b.webp");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position-y: 100%;
+  background-attachment: fixed;
+}
+.pp-wrapper {
+  width: 30vw;
+  background: var(--sr-white-75);
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: 2rem;
+}

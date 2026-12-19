@@ -1,0 +1,371 @@
+// Generated from the recovered bundle by a one-off script, `extract-driftmas-shaders.mjs` (not kept in the repository).
+// Source: DriftmasMidlineGenerator.13fc1bad.js (slowroads.io v2.4.0), read as text only.
+// Do not edit by hand: this is generated output. The Driftmas style table (Ui) and the constants it spreads (j, V, Oi, mt).
+
+import { Ni, Ei, bi } from "./assets";
+
+/** `mt` — the surface ids, `Ht` in DevMidlineGenerator.7013ef99.js:3967-3967. */
+const mt = { Tarmac: 0, Gravel: 1, Ice: 2 };
+
+/** `j` (DriftmasMidlineGenerator.13fc1bad.js:199-199). */
+export const j = { road: 0.8, grass: 0.6, gravel: 0.6 };
+
+/** `V` (DriftmasMidlineGenerator.13fc1bad.js:200-203). */
+export const V = {
+    ambiance: { src: Ni, loopStart: 0.1, loopEnd: 0.1 },
+    wind: { src: Ei, loopStart: 0.07, loopEnd: 0.07 },
+  };
+
+/** `Oi` (DriftmasMidlineGenerator.13fc1bad.js:198-198). */
+export const Oi = { road: 9802899, clear: 12316415 };
+
+/** `Ui` (DriftmasMidlineGenerator.13fc1bad.js:204-552). */
+export const Ui = {
+    common: {
+      maps: bi,
+      colours: Oi,
+      foliage: {
+        grassAlphaTest: 0.2,
+        bushAlphaTest: 0.3,
+        imposterAlphaTest: 0.5,
+      },
+      ground: {
+        grassColA: 16777215,
+        grassColB: 14540253,
+        peakColA: 16777215,
+        peakColB: 14540253,
+        fieldDiscolouration: 6381921,
+      },
+      effects: {
+        frozenWater: true,
+        shadowFactor: 0.5,
+        treeDiscolouration: 0.2,
+        hasSnow: true,
+      },
+      surfaces: { road: mt.Ice, offroad: mt.Gravel },
+    },
+    morning: {
+      clear: {
+        lights: {
+          headlights: { on: false, intensity: 20 },
+          sun: { col: 8295876, intensity: 1.9 },
+          ambient: { col: 4803147, intensity: 1.9 },
+          fresnelFactor: 1.25,
+          radiance: 1.08,
+        },
+        fog: {
+          colA: 16639161,
+          colB: 5666463,
+          colC: 13222064,
+          near: 0,
+          far: 1,
+          hazeHeight: 0,
+          hazeIntensity: 0,
+        },
+        water: {
+          base: 4011839,
+          body: 12359828,
+          highlight: 12692106,
+          underwater: 5730446,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 16742190,
+          lowlight: 11024058,
+          shelfHeight0: 1e3,
+          shelfHeight1: 1100,
+          skyScale0: 10,
+          skyScale1: 15,
+          mode: 0,
+        },
+        snow: { density: 0, col: 8031416, speed: 1.75 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+      overcast: {
+        ground: {
+          grassColA: 16777215,
+          grassColB: 9868690,
+          peakColA: 16777215,
+          peakColB: 12237498,
+          fieldDiscolouration: 6381921,
+        },
+        lights: {
+          headlights: { on: true, intensity: 40 },
+          sun: { col: 2718601, intensity: 0.5 },
+          ambient: { col: 5073519, intensity: 0.8 },
+          fresnelFactor: 1,
+          radiance: 1.93,
+        },
+        fog: {
+          colA: 879229,
+          colB: 541519,
+          colC: 879229,
+          near: 0,
+          far: 0.71,
+          hazeHeight: 240,
+          hazeIntensity: 0.66,
+        },
+        water: {
+          base: 1185303,
+          body: 1913141,
+          highlight: 4487811,
+          underwater: 13750737,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 5086636,
+          lowlight: 4563637,
+          shelfHeight0: 1800,
+          shelfHeight1: 2200,
+          skyScale0: 8,
+          skyScale1: 26.5,
+          mode: 0,
+        },
+        snow: { density: 0.5, col: 2312269, speed: 1.75 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+    },
+    day: {
+      clear: {
+        ground: {
+          grassColA: 16777215,
+          grassColB: 9868690,
+          peakColA: 16777215,
+          peakColB: 12237498,
+          fieldDiscolouration: 6381921,
+        },
+        lights: {
+          headlights: { on: false, intensity: 10 },
+          sun: { col: 16776176, intensity: 3 },
+          ambient: { col: 4609138, intensity: 0.5 },
+          fresnelFactor: 2,
+          radiance: 1,
+        },
+        fog: {
+          colA: 14742527,
+          colB: 5094399,
+          colC: 7375780,
+          near: -0.1,
+          far: 1,
+          hazeHeight: 100,
+          hazeIntensity: 0.3,
+        },
+        water: {
+          base: 2303012,
+          body: 8755613,
+          highlight: 10860741,
+          underwater: 7039851,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 16777215,
+          lowlight: 14535884,
+          shelfHeight0: 1e3,
+          shelfHeight1: 1100,
+          skyScale0: 10,
+          skyScale1: 5,
+          mode: 4,
+        },
+        snow: { density: 0, col: 14539994, speed: 1.8 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+      overcast: {
+        lights: {
+          headlights: { on: false, intensity: 40 },
+          sun: { col: 15328994, intensity: 0.5 },
+          ambient: { col: 4275513, intensity: 1.2 },
+          fresnelFactor: 0.5,
+          radiance: 2,
+        },
+        fog: {
+          colA: 13948116,
+          colB: 11315104,
+          colC: 14999768,
+          near: -0.1,
+          far: 0.8,
+          hazeHeight: 120,
+          hazeIntensity: 0.42,
+        },
+        water: {
+          base: 789517,
+          body: 1973791,
+          highlight: 8158595,
+          underwater: 12567775,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 11053491,
+          lowlight: 12764108,
+          shelfHeight0: 1e3,
+          shelfHeight1: 1200,
+          skyScale0: 12,
+          skyScale1: 24.5,
+          mode: 0,
+        },
+        snow: { density: 1, col: 13224393, speed: 1.75 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+    },
+    evening: {
+      clear: {
+        lights: {
+          headlights: { on: true, intensity: 80 },
+          sun: { col: 8296900, intensity: 0.7 },
+          ambient: { col: 6118257, intensity: 0.5 },
+          fresnelFactor: 0.75,
+          radiance: 0,
+        },
+        fog: {
+          colA: 11561352,
+          colB: 13680046,
+          colC: 9371698,
+          near: -0.2,
+          far: 1,
+          hazeHeight: 80,
+          hazeIntensity: 0,
+        },
+        water: {
+          base: 2039583,
+          body: 5919574,
+          highlight: 10840443,
+          underwater: 5730446,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 11037586,
+          lowlight: 7416466,
+          shelfHeight0: 1500,
+          shelfHeight1: 1400,
+          skyScale0: 16,
+          skyScale1: 36,
+          mode: 5,
+        },
+        snow: { density: 0, col: 4476516, speed: 1.75 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+      overcast: {
+        lights: {
+          headlights: { on: true, intensity: 50 },
+          sun: { col: 10724259, intensity: 0.25 },
+          ambient: { col: 7237230, intensity: 0.5 },
+          fresnelFactor: 0.7,
+          radiance: 2.5,
+        },
+        fog: {
+          colA: 7634049,
+          colB: 4079681,
+          colC: 8224125,
+          near: 0,
+          far: 1,
+          hazeHeight: -250,
+          hazeIntensity: 0.5,
+        },
+        water: {
+          base: 2433571,
+          body: 7896189,
+          highlight: 8424078,
+          underwater: 5730446,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 7039851,
+          lowlight: 16777215,
+          shelfHeight0: 1800,
+          shelfHeight1: 2200,
+          skyScale0: 4,
+          skyScale1: 37.5,
+          mode: 0,
+        },
+        snow: { density: 0.5, col: 6513507, speed: 1.8 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+    },
+    night: {
+      clear: {
+        lights: {
+          headlights: { on: true, intensity: 70 },
+          sun: { col: 16777215, intensity: 0.04 },
+          ambient: { col: 16777215, intensity: 0.05 },
+          fresnelFactor: 0.26,
+          radiance: 4,
+        },
+        fog: {
+          colA: 1779767,
+          colB: 264208,
+          colC: 1779767,
+          near: 0.9,
+          far: 1,
+          hazeHeight: 0,
+          hazeIntensity: 0,
+        },
+        water: {
+          base: 0,
+          body: 2239285,
+          highlight: 2699064,
+          underwater: 1776669,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 1907739,
+          lowlight: 1907739,
+          shelfHeight0: 1e3,
+          shelfHeight1: 500,
+          skyScale0: 88,
+          skyScale1: 92,
+          mode: 0,
+        },
+        stars: {
+          density: 2,
+          horizonOffset: 0,
+          horizonScale: 2,
+          horizonOpacity: 0,
+        },
+        snow: { density: 0, col: 3881787, speed: 1.8 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+      overcast: {
+        lights: {
+          headlights: { on: true, intensity: 70 },
+          sun: { col: 14083839, intensity: 0.06 },
+          ambient: { col: 16777215, intensity: 0.05 },
+          fresnelFactor: 0.26,
+          radiance: 4,
+        },
+        fog: {
+          colA: 1907739,
+          colB: 6052956,
+          colC: 1907739,
+          near: -0.2,
+          far: 1,
+          hazeHeight: -60,
+          hazeIntensity: 0.5,
+        },
+        water: {
+          base: 0,
+          body: 2368547,
+          highlight: 2565670,
+          underwater: 1907739,
+        },
+        clouds: {
+          hasClouds: false,
+          highlight: 1907739,
+          lowlight: 1907739,
+          shelfHeight0: 1e3,
+          shelfHeight1: 1200,
+          skyScale0: 10,
+          skyScale1: 36.5,
+          mode: 0,
+        },
+        snow: { density: 1, col: 3684925, speed: 2 },
+        friction: { ...j },
+        audio: { ...V },
+      },
+    },
+  };

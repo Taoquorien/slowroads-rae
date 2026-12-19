@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Output of the drivers in scripts/
+/validation/
+
+# Harness configuration of the working copy
+/.claude/
+
+# Python bytecode
+__pycache__/
+
+# macOS
+.DS_Store

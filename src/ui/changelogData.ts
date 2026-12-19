@@ -1,0 +1,315 @@
+/**
+ * The changelog shown on the splash screen, recovered from the original.
+ *
+ * - data: `qp` (`DevMidlineGenerator.7013ef99.js:4905`), the `$l` list of the
+ *   page (`nodes/3.da2ad8c8.js:196`), newest version first.
+ *
+ * Data only. The text is the original's (CC BY-NC-ND 4.0, local study only).
+ */
+
+export interface ChangelogEntry {
+  version: string;
+  date: string;
+  /** The address of that version's deployment; empty when it has none. */
+  permalink: string;
+  /** The short list shown in the "new version" box; empty when it has none. */
+  quickChanges: string[];
+  changes: string[];
+}
+
+export const CHANGELOG: ChangelogEntry[] = [
+  {
+    version: "2.4.2",
+    date: "15th June 2026",
+    permalink: "",
+    quickChanges: [
+      "The Steam demo is now live!",
+      "Minor bug fixes",
+    ],
+    changes: [
+      "Steam demo announcement",
+      "Updated coupe model",
+      "Fixed odometer rolling over at 10,000 instead of 100,000",
+      "Fixed handbrake not working on gamepad",
+      "Fixed initial section of road being broken on Hills",
+      "Fixed drystone walls sometimes not spawning on Hills",
+      "Disabled fog on interior textures",
+    ],
+  },
+  {
+    version: "2.4.1",
+    date: "3rd March 2026",
+    permalink: "",
+    quickChanges: [
+      "Minor patches for UI and interaction bugs",
+    ],
+    changes: [
+      "Small improvements to steering wheel detail",
+      "Adjusted position of mouse control UI when in interior view",
+      "Fixed pixelly randering of trees on mobile",
+      "Fixed dashboard cruise control indicator being set for kilometres when units are miles",
+      "Fixed boost button not working on gamepad",
+      "Fixed odometer display digits overlapping when the odometer hits a multiple of 10",
+    ],
+  },
+  {
+    version: "2.4.0",
+    date: "1st March 2026",
+    permalink: "https://efe4a997.slowroads-io.pages.dev",
+    quickChanges: [
+      "Improved vehicle interior detail and added dashboards",
+      "Altered vehicle audio",
+      "Various minor fixes",
+    ],
+    changes: [
+      "Added functional dashboards and improved interiors to all vehicles",
+      "Reduced issues of bushes and grasses intersecting the interior",
+      "Minor alterations to motor audio",
+      "Different vehicles now have slightly different motor sounds",
+      "Mouse input, if enabled, will now override controller input",
+      "Added inputs for switching cruise control mode and autodrive modes",
+      "Increased brake force for all vehicles",
+      "Acceleration input is now linear (was mistakenly quadratic)",
+      "Fixed certain settings not correctly updating when importing a profile",
+      "Fixed an issue preventing some controller settings from properly saving",
+      "Fixed an issue misreading controller trigger input as a button press",
+      "Fixed issue with roadside trees dissolving in from nothing",
+    ],
+  },
+  {
+    version: "2.3.3",
+    date: "22nd February 2026",
+    permalink: "https://cde852ad.slowroads-io.pages.dev",
+    quickChanges: [
+      "Patch: Fixed various loading crashes",
+      "Patch: Fixed asset caching issue",
+    ],
+    changes: [
+      "Patch: Fixed graphics settings not applying correctly",
+      "Patch: Fixed crash when switching road width setting",
+      "Patch: Fixed caching to avoid reloading textures between sessions",
+    ],
+  },
+  {
+    version: "2.3.2",
+    date: "22nd February 2026",
+    permalink: "https://276ddbc9.slowroads-io.pages.dev",
+    quickChanges: [
+      "Profile system added for saving/loading progress and settings",
+      "Minor bug fixes",
+    ],
+    changes: [
+      "Hills: Fixed an issue with the roadside ground shader on winter",
+      "Hills: Fixed an issue causing occasional spikes in drystone wall position",
+      "Hills: Fixed floating walls perpendicular to the road",
+      "Hills: Added extra caution to autodrive when approaching bridge",
+      "Hills: Fixed road markings sometimes being only half-shown",
+      "Off-World: Fixed bug causing discontinuities in barriers",
+      "Fixed bug preventing N key from being mappable",
+      "Pressing enter in the world hash input box now triggers world generation",
+      "Disabled settings page access during scene load to prevent load conflict bugs",
+    ],
+  },
+  {
+    version: "2.3.1",
+    date: "16th February 2026",
+    permalink: "https://39691564.slowroads-io.pages.dev",
+    quickChanges: [
+      "Patch: Fixing autosteer and autospeed modes",
+      "Patch: Minor fixes and error handling",
+    ],
+    changes: [
+      "Hills: Tweaking road shader parameters to reduce visible seams",
+      "Off-World: Dust spray disabled in Low/Medium detail settings",
+      "Fixed autosteer and autodrive modes after bug in 2.3.0",
+      "Fixed various bugs causing fatal errors",
+    ],
+  },
+  {
+    version: "2.3.0",
+    date: "15th February 2026",
+    permalink: "https://0fa1425b.slowroads-io.pages.dev",
+    quickChanges: [
+      "Upgraded road textures with added paint markings",
+      "Upgrades and optimisations for trees and forests",
+      "Upgrades to Off-World location",
+    ],
+    changes: [
+      "Hills: Road textures improved and a range of paint markings added",
+      "Hills: Improved LoD system for trees and environment chunks",
+      "Hills: Small improvements to tree shading",
+      "Hills: Fixed missing shadows on walls under trees",
+      "Off-World: Upgraded ground shader and improved colours",
+      "Off-World: Improved geometry for road and terrain",
+      "Off-World: Added dust spray from wheels (on detail settings above Medium)",
+      "Enabled shadow casting on off-road environment chunks",
+      "Restored ability to set driver seat position on mobile (gameplay settings)",
+      "Fixed bug allowing for manual acceleration override when entering autodrive",
+      "Fixed setting for enabling/disabling steering wheel visibility",
+      "Fixed environment loading issue that left some roadside chunks at low-quality",
+    ],
+  },
+  {
+    version: "2.2.0",
+    date: "7th February 2026",
+    permalink: "https://6f2ce0a5.slowroads-io.pages.dev",
+    quickChanges: [
+      "Improved environmental detail for Hills",
+      "Tweaked steering responsiveness and handling",
+      "Added center driving option for autodrive",
+    ],
+    changes: [
+      "Hills: Added extra layers of detail to the ground shaders",
+      "Hills: Altered colours and lighting for all seasons/weathers",
+      "Hills: Improved roadside ground geometry",
+      "Hills: Resolved texture scale issues for rocky outcrops",
+      "Hills: General texture and detail upgrades",
+      "Added extra lateral smoothing to road generator",
+      "Altered steering input to be snappier",
+      "Added center driving option for autodrive",
+      "Fixed bug causing large spikes in the first section of road geometry",
+      "Fixed minor UI bugs in controller mapping flow",
+      "Fixed physics bug causing flinging when crashing into bridge walls",
+      "Fixed issue causing empty grey bars in the sky at high FoV",
+    ],
+  },
+  {
+    version: "2.1.1",
+    date: "16th November 2025",
+    permalink: "https://88ec82eb.slowroads-io.pages.dev/",
+    quickChanges: [
+      "Minor QoL and bug fixes",
+      "Bike speed factor can now be reduced",
+      "Grip factor can now be reduced to 0.2",
+    ],
+    changes: [
+      "Fixed occasional instant crash when changing road style or graphics settings",
+      "Lowered minimum grip factor to 0.2",
+      "Altered turn sign spawn logic for the differences in casual/winding roads",
+      "Giving steer input now disables autosteer",
+      "Fixed inability to brake in autospeed mode",
+      "Fixed chevron sign spawn thresholds to have them return",
+      "Fixed minor floating-pixels issue with deciduous tree textures",
+      "Fixed issue preventing reversing in cruise control",
+      "Fixed minor shimmering pixels issue around signs",
+      "Fixed wall collision glitch caused by driving too far backwards",
+      "Fixed initial section of road sometimes sticking high into the air",
+      "Fixed brake audio running when airborne",
+      "Reduced suspension audio effects on bike",
+    ],
+  },
+  {
+    version: "2.1.0",
+    date: "1st November 2025",
+    permalink: "https://9807d9f6.slowroads-io.pages.dev",
+    quickChanges: [
+      "Improved physics for all vehicles",
+      "Added autosteer and autospeed modes",
+      "Added one-pedal drive setting",
+      "Added controls for moving the camera",
+      "Various fixes and upgrades",
+    ],
+    changes: [
+      "Rewrote and improved physics for all vehicles",
+      "Overhauled vehicle architecture in preparation for more vehicles, and vehicle configuration",
+      "Fixed feel of RWD and FWD",
+      "Added autosteer and autospeed modes to the autodrive",
+      "Added one-pedal drive setting to gently brake whenever you stop accelerating",
+      "Added camera controls for orbit/zoom in chase, and look-around in first-person",
+      "Added speed-relative FoV effects to the chase camera",
+      "Added toggle mode for steer lock",
+      "Added configurable axis range setting for gamepad inputs",
+      "Added brake sensitivity setting for controllers",
+      "Improved touchscreen control feel",
+      "Fixed rendering issues on mobile",
+      "Fixed rendering issues on Firefox",
+      "Fixed an audio bug where the boost volume was unlimited, causing issues at high speed factors",
+      "Fixed various memory leaks in the scene regeneration process",
+    ],
+  },
+  {
+    version: "2.0.3",
+    date: "28th February 2025",
+    permalink: "https://96924af9.slowroads-io.pages.dev/",
+    quickChanges: [
+      "Fixed more walls/trees overlapping the road",
+      "Fixed bridge geometry bug",
+    ],
+    changes: [
+      "Fixed all currently known cases of walls/trees overlapping the road",
+      "Added logic to rebuild fields in certain circumstances when a long-lived environment tile is revisited",
+      "Fixed issue of bridge geometry exceeding the end of the bridge, intersecting the ground",
+      "Slightly increased the chance of gorse spawning high up on Hills",
+      "Added permalinks to prior versions in the changelog (click the version number)",
+    ],
+  },
+  {
+    version: "2.0.2",
+    date: "24th February 2025",
+    permalink: "https://2b2e9f18.slowroads-io.pages.dev/",
+    quickChanges: [
+      "Added a max framerate setting",
+      "Fixed bugs with deadzone setting",
+      "Fixed some ultra view distance issues",
+    ],
+    changes: [
+      "Added a max framerate setting",
+      "Reworked render scale to use virtual pixel resolution by default with a native override toggle",
+      "Fixed issue in ultra view distance where winter trees suddenly pop in on the horizon",
+      "Fixed a fog distance issue with very high+ detail settings",
+      "Fixed deadzone settings not being saved on refresh",
+      "Fixed deadzone setting being ignored by raw steer override",
+      "Fixed rare issue where the ground sticks up through bridges",
+      "Fixed the app's icon for Apple devices",
+    ],
+  },
+  {
+    version: "2.0.1",
+    date: "23rd February 2025",
+    permalink: "https://0df09d99.slowroads-io.pages.dev/",
+    quickChanges: [
+      "Fixed walls overlapping the road",
+      "Improved skid-correction steering",
+      "Improved support for controllers/wheels",
+      "Reset-to-default added to settings",
+      "Various minor fixes",
+    ],
+    changes: [
+      "Fixed many (probably not all) instances of walls crossing the road",
+      "Altered parameters for skid-correction steering to reduce overcorrection",
+      "Added a raw-input override for controllers, which disables all steer smoothing effects (useful for wheels)",
+      "Steering wheel rotation setting now defines the full range of rotation, not half",
+      "Moved simulation speed controls to debug mode only",
+      "Render scales are now relative to device pixel ratio, not resolution",
+      "Added error handling to catch roads that fail to generate",
+      "Added reset-to-defaults for all settings and control mappings",
+      "Move speed-relative steer limiter setting into the Controls settings",
+      "Removed backdrop blur from touch controls for performance reasons",
+      "Smoothed autodrive steering",
+      "Increased anisotropy on road texture",
+      "Slightly reduced silliness of the bike lean behaviour",
+      "Slightly reduced volume of autodrive sound",
+      "Longest/furthest journey stats now update live in your profile",
+      "Fixed bug where needless concrete walls spawn nowhere near water",
+      "Fixed bug allowing the road to rarely loop back on itself",
+      "Fixed hard braking when enabling speed control at high speed",
+      "Fixed UI being hidden when loading the game",
+      "Fixed boost icon being stuck enabled in autodrive",
+      "Fixed mouse input causing issues in free cam",
+      "Fixed issue with decimal commas in numeric settings",
+      "Fixed scrolling issue on Firefox",
+      "Replaced missing app icons",
+    ],
+  },
+  {
+    version: "2.0.0",
+    date: "22nd January 2025",
+    permalink: "https://df8e1b8c.slowroads-io.pages.dev/",
+    quickChanges: [],
+    changes: [
+      "Overhauled engine for major performance and visual upgrades",
+      "Added mobile and touchscreen support",
+      "Added road width setting",
+    ],
+  },
+];
